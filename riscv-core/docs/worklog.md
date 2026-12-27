@@ -58,7 +58,7 @@
   #7) and showed formal catches what simulation can't. Final: 28/28.
 - Bug count: 7 total, honest (course target 10+); see bugs.md "Count".
 - Yosys: pipeline 9,920 cells vs 7,166 single-cycle; no latches.
-- Next: Milestone 5 (Arty A7 bring-up), and your YOUR TURN unit tests.
+- Next (then): Milestone 5 (Arty A7 bring-up), and your YOUR TURN unit tests. Done later on a DE2-115 instead, see the 2026-11-16 entry.
 
 ## 2026-10-28: memory wait states (for the systolic-accel SoC)
 

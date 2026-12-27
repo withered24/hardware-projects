@@ -82,9 +82,13 @@ layout. Our kernels are a direct implementation, not tuned toward that.
 
 ## Not measured
 
-- On an FPGA or real silicon: no board yet, so no achieved DRAM bandwidth,
-  board power or clock. Everything hardware-side is simulation or layout
-  estimates.
+- Real silicon: nothing fabricated. On an FPGA (DE2-115, Cyclone IV E) the v2
+  decoder passed regression replay (65,746 cycles, 0 mismatches) and at-speed runs
+  at 25 MHz with on-chip BRAM standing in for DRAM (layer: 31,843 cycles, 8 jobs;
+  random: 20,431 cycles, 24 jobs; both cycle-equal to simulation). See
+  [fpga-tests](../../fpga-tests/README.md). The real-weights board run was not
+  completed, so there is still no achieved DRAM bandwidth, board power or
+  DRAM-backed clock: the 1.41× figure above is simulation.
 - Batch > 1, and the KV cache: both read activations that this format does
   not compress, so the end-to-end gain at larger batch is smaller than the
   per-weight number.
