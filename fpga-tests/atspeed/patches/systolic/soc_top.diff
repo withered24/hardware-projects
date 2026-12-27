@@ -1,0 +1,41 @@
+0a1,4
+> // soc_top.sv (FPGA at-speed copy, fpga-tests/atspeed): the RAM is an
+> // as_tdp_ram (M9K) and the host loads and reads it through the instruction
+> // port while the core is in reset (host_*). Everything else is unchanged.
+> //
+29c33,39
+<     output logic        accel_irq
+---
+>     output logic        accel_irq,
+> 
+>     input  logic        host_en,                   // the core is in reset; port A is the host's
+>     input  logic [31:0] host_addr,                 // word address
+>     input  logic        host_we,
+>     input  logic [31:0] host_wdata,
+>     output logic [31:0] host_rdata                 // one cycle after host_addr
+68,81c78,87
+<     logic [31:0] ram [0:RAM_WORDS-1];
+<     logic [31:0] ram_q;
+<     initial begin
+<         string hex;
+<         for (int i = 0; i < RAM_WORDS; i++) ram[i] = 32'd0;
+<         if ($value$plusargs("HEX=%s", hex)) $readmemh(hex, ram);
+<     end
+<     always_ff @(posedge clk) begin
+<         imem_rdata <= ram[imem_addr[AW+1:2]];
+<         if (!dmem_wait) ram_q <= ram[dmem_addr[AW+1:2]];
+<         for (int b = 0; b < 4; b++)
+<             if (accept && sel_x == S_RAM && dmem_wstrb[b])
+<                 ram[dmem_addr[AW+1:2]][8*b +: 8] <= dmem_wdata[8*b +: 8];
+<     end
+---
+>     logic [31:0] ram_q, qa;
+>     as_tdp_ram #(.AW(AW)) u_ram (
+>         .clk(clk),
+>         .addr_a(host_en ? host_addr[AW-1:0] : imem_addr[AW+1:2]),
+>         .we_a(host_en && host_we), .wdata_a(host_wdata), .q_a(qa),
+>         .addr_b(dmem_addr[AW+1:2]), .stall_b(dmem_wait),
+>         .be_b((accept && sel_x == S_RAM) ? dmem_wstrb : 4'b0000),
+>         .wdata_b(dmem_wdata), .q_b(ram_q));
+>     assign imem_rdata = qa;
+>     assign host_rdata = qa;

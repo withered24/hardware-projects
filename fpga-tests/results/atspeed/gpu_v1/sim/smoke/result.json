@@ -1,0 +1,38 @@
+{
+ "design": "gpu_v1",
+ "job": "smoke",
+ "mode": "sim",
+ "seconds": 312.0,
+ "mhz": 6.25,
+ "cycles": 2288,
+ "kernels": [
+  {
+   "kernel": "vecadd",
+   "grid": 32,
+   "block": 32,
+   "cycles": 2288,
+   "warp_instrs": 2527,
+   "thread_instrs": 20216,
+   "mem_lines": 878,
+   "simd_efficiency": 1.0,
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "compare": {
+  "cycles": [
+   2288
+  ],
+  "counters": [
+   [
+    2527,
+    20216,
+    878
+   ]
+  ],
+  "mem_crc": [
+   2881606937
+  ]
+ },
+ "ok": true
+}

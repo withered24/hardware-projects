@@ -1,0 +1,57 @@
+{
+ "design": "gpu_v2",
+ "job": "bench",
+ "mode": "hw",
+ "seconds": 88.3,
+ "mhz": 6.25,
+ "cycles": 23960,
+ "kernels": [
+  {
+   "kernel": "bench vecadd",
+   "grid": 32,
+   "block": 32,
+   "cycles": 2562,
+   "warp_instrs": 2560,
+   "thread_instrs": 20480,
+   "mem_lines": 896,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "bench collatz",
+   "grid": 8,
+   "block": 32,
+   "cycles": 21398,
+   "warp_instrs": 35025,
+   "thread_instrs": 111019,
+   "mem_lines": 160,
+   "simd_efficiency": 0.396,
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "compare": {
+  "cycles": [
+   2562,
+   21398
+  ],
+  "counters": [
+   [
+    2560,
+    20480,
+    896
+   ],
+   [
+    35025,
+    111019,
+    160
+   ]
+  ],
+  "mem_crc": [
+   1537152713,
+   1037320330
+  ]
+ },
+ "ok": true,
+ "matches_sim": true
+}

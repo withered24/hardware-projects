@@ -1,0 +1,1 @@
+ew_v2 top_l8_b3_sram: 65746 cycles compared, 0 mismatching

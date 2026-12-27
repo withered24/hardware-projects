@@ -1,0 +1,309 @@
+{
+ "design": "gpu_v2",
+ "job": "tests",
+ "mode": "hw",
+ "seconds": 574.9,
+ "mhz": 6.25,
+ "cycles": 40061,
+ "kernels": [
+  {
+   "kernel": "vecadd",
+   "grid": 32,
+   "block": 32,
+   "cycles": 2561,
+   "warp_instrs": 2527,
+   "thread_instrs": 20216,
+   "mem_lines": 878,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "saxpy",
+   "grid": 20,
+   "block": 32,
+   "cycles": 1602,
+   "warp_instrs": 1600,
+   "thread_instrs": 12800,
+   "mem_lines": 560,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "matmul",
+   "grid": 16,
+   "block": 32,
+   "cycles": 6250,
+   "warp_instrs": 7552,
+   "thread_instrs": 60416,
+   "mem_lines": 1920,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "collatz",
+   "grid": 8,
+   "block": 32,
+   "cycles": 18472,
+   "warp_instrs": 32865,
+   "thread_instrs": 99730,
+   "mem_lines": 160,
+   "simd_efficiency": 0.379,
+   "ok": true
+  },
+  {
+   "kernel": "coalescing s1",
+   "grid": 8,
+   "block": 32,
+   "cycles": 586,
+   "warp_instrs": 608,
+   "thread_instrs": 4864,
+   "mem_lines": 192,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "coalescing s2",
+   "grid": 8,
+   "block": 32,
+   "cycles": 614,
+   "warp_instrs": 608,
+   "thread_instrs": 4864,
+   "mem_lines": 224,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "coalescing s4",
+   "grid": 8,
+   "block": 32,
+   "cycles": 678,
+   "warp_instrs": 608,
+   "thread_instrs": 4864,
+   "mem_lines": 288,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "coalescing s8",
+   "grid": 8,
+   "block": 32,
+   "cycles": 806,
+   "warp_instrs": 608,
+   "thread_instrs": 4864,
+   "mem_lines": 416,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "bytes",
+   "grid": 3,
+   "block": 32,
+   "cycles": 628,
+   "warp_instrs": 348,
+   "thread_instrs": 2784,
+   "mem_lines": 312,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "calls",
+   "grid": 5,
+   "block": 32,
+   "cycles": 482,
+   "warp_instrs": 459,
+   "thread_instrs": 3506,
+   "mem_lines": 120,
+   "simd_efficiency": 0.955,
+   "ok": true
+  },
+  {
+   "kernel": "odd block 1",
+   "grid": 3,
+   "block": 1,
+   "cycles": 305,
+   "warp_instrs": 60,
+   "thread_instrs": 60,
+   "mem_lines": 21,
+   "simd_efficiency": 0.125,
+   "ok": true
+  },
+  {
+   "kernel": "odd block 5",
+   "grid": 3,
+   "block": 5,
+   "cycles": 305,
+   "warp_instrs": 60,
+   "thread_instrs": 300,
+   "mem_lines": 24,
+   "simd_efficiency": 0.625,
+   "ok": true
+  },
+  {
+   "kernel": "odd block 13",
+   "grid": 3,
+   "block": 13,
+   "cycles": 311,
+   "warp_instrs": 120,
+   "thread_instrs": 780,
+   "mem_lines": 51,
+   "simd_efficiency": 0.812,
+   "ok": true
+  },
+  {
+   "kernel": "odd block 24",
+   "grid": 3,
+   "block": 24,
+   "cycles": 313,
+   "warp_instrs": 180,
+   "thread_instrs": 1440,
+   "mem_lines": 63,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "warps 1",
+   "grid": 64,
+   "block": 8,
+   "cycles": 4866,
+   "warp_instrs": 1280,
+   "thread_instrs": 10240,
+   "mem_lines": 448,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "warps 4",
+   "grid": 16,
+   "block": 32,
+   "cycles": 1282,
+   "warp_instrs": 1280,
+   "thread_instrs": 10240,
+   "mem_lines": 448,
+   "simd_efficiency": 1.0,
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "compare": {
+  "cycles": [
+   2561,
+   1602,
+   6250,
+   18472,
+   586,
+   614,
+   678,
+   806,
+   628,
+   482,
+   305,
+   305,
+   311,
+   313,
+   4866,
+   1282
+  ],
+  "counters": [
+   [
+    2527,
+    20216,
+    878
+   ],
+   [
+    1600,
+    12800,
+    560
+   ],
+   [
+    7552,
+    60416,
+    1920
+   ],
+   [
+    32865,
+    99730,
+    160
+   ],
+   [
+    608,
+    4864,
+    192
+   ],
+   [
+    608,
+    4864,
+    224
+   ],
+   [
+    608,
+    4864,
+    288
+   ],
+   [
+    608,
+    4864,
+    416
+   ],
+   [
+    348,
+    2784,
+    312
+   ],
+   [
+    459,
+    3506,
+    120
+   ],
+   [
+    60,
+    60,
+    21
+   ],
+   [
+    60,
+    300,
+    24
+   ],
+   [
+    120,
+    780,
+    51
+   ],
+   [
+    180,
+    1440,
+    63
+   ],
+   [
+    1280,
+    10240,
+    448
+   ],
+   [
+    1280,
+    10240,
+    448
+   ]
+  ],
+  "mem_crc": [
+   2881606937,
+   3127787809,
+   257013917,
+   3238755945,
+   1152386914,
+   4253007059,
+   841335912,
+   1979411047,
+   3313262512,
+   1095928540,
+   4037271854,
+   912866640,
+   1225349259,
+   3600748558,
+   1231765519,
+   1231765519
+  ]
+ },
+ "ok": true,
+ "matches_sim": true
+}

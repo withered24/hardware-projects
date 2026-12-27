@@ -1,0 +1,470 @@
+{
+ "design": "gpu_v1",
+ "job": "random",
+ "mode": "sim",
+ "seconds": 15410.8,
+ "mhz": 6.25,
+ "cycles": 88417,
+ "kernels": [
+  {
+   "kernel": "random 1",
+   "grid": 2,
+   "block": 5,
+   "cycles": 2039,
+   "warp_instrs": 1090,
+   "thread_instrs": 2277,
+   "mem_lines": 78,
+   "simd_efficiency": 0.261,
+   "ok": true
+  },
+  {
+   "kernel": "random 2",
+   "grid": 1,
+   "block": 6,
+   "cycles": 451,
+   "warp_instrs": 120,
+   "thread_instrs": 630,
+   "mem_lines": 24,
+   "simd_efficiency": 0.656,
+   "ok": true
+  },
+  {
+   "kernel": "random 3",
+   "grid": 2,
+   "block": 9,
+   "cycles": 1324,
+   "warp_instrs": 902,
+   "thread_instrs": 3880,
+   "mem_lines": 360,
+   "simd_efficiency": 0.538,
+   "ok": true
+  },
+  {
+   "kernel": "random 4",
+   "grid": 2,
+   "block": 20,
+   "cycles": 2671,
+   "warp_instrs": 2721,
+   "thread_instrs": 12046,
+   "mem_lines": 866,
+   "simd_efficiency": 0.553,
+   "ok": true
+  },
+  {
+   "kernel": "random 5",
+   "grid": 5,
+   "block": 17,
+   "cycles": 2793,
+   "warp_instrs": 2426,
+   "thread_instrs": 8972,
+   "mem_lines": 472,
+   "simd_efficiency": 0.462,
+   "ok": true
+  },
+  {
+   "kernel": "random 6",
+   "grid": 5,
+   "block": 6,
+   "cycles": 7989,
+   "warp_instrs": 3063,
+   "thread_instrs": 6231,
+   "mem_lines": 677,
+   "simd_efficiency": 0.254,
+   "ok": true
+  },
+  {
+   "kernel": "random 7",
+   "grid": 3,
+   "block": 10,
+   "cycles": 1613,
+   "warp_instrs": 841,
+   "thread_instrs": 3693,
+   "mem_lines": 492,
+   "simd_efficiency": 0.549,
+   "ok": true
+  },
+  {
+   "kernel": "random 8",
+   "grid": 2,
+   "block": 24,
+   "cycles": 2012,
+   "warp_instrs": 1924,
+   "thread_instrs": 10536,
+   "mem_lines": 915,
+   "simd_efficiency": 0.685,
+   "ok": true
+  },
+  {
+   "kernel": "random 9",
+   "grid": 4,
+   "block": 24,
+   "cycles": 3889,
+   "warp_instrs": 4445,
+   "thread_instrs": 24538,
+   "mem_lines": 1842,
+   "simd_efficiency": 0.69,
+   "ok": true
+  },
+  {
+   "kernel": "random 10",
+   "grid": 5,
+   "block": 3,
+   "cycles": 2729,
+   "warp_instrs": 1027,
+   "thread_instrs": 2658,
+   "mem_lines": 307,
+   "simd_efficiency": 0.324,
+   "ok": true
+  },
+  {
+   "kernel": "random 11",
+   "grid": 4,
+   "block": 30,
+   "cycles": 7690,
+   "warp_instrs": 11366,
+   "thread_instrs": 25068,
+   "mem_lines": 1797,
+   "simd_efficiency": 0.276,
+   "ok": true
+  },
+  {
+   "kernel": "random 12",
+   "grid": 4,
+   "block": 18,
+   "cycles": 5022,
+   "warp_instrs": 7354,
+   "thread_instrs": 19512,
+   "mem_lines": 506,
+   "simd_efficiency": 0.332,
+   "ok": true
+  },
+  {
+   "kernel": "random 13",
+   "grid": 3,
+   "block": 19,
+   "cycles": 4537,
+   "warp_instrs": 4853,
+   "thread_instrs": 21402,
+   "mem_lines": 1023,
+   "simd_efficiency": 0.551,
+   "ok": true
+  },
+  {
+   "kernel": "random 14",
+   "grid": 1,
+   "block": 16,
+   "cycles": 207,
+   "warp_instrs": 108,
+   "thread_instrs": 864,
+   "mem_lines": 20,
+   "simd_efficiency": 1.0,
+   "ok": true
+  },
+  {
+   "kernel": "random 15",
+   "grid": 2,
+   "block": 1,
+   "cycles": 175,
+   "warp_instrs": 102,
+   "thread_instrs": 102,
+   "mem_lines": 4,
+   "simd_efficiency": 0.125,
+   "ok": true
+  },
+  {
+   "kernel": "random 16",
+   "grid": 3,
+   "block": 31,
+   "cycles": 7806,
+   "warp_instrs": 8993,
+   "thread_instrs": 20976,
+   "mem_lines": 2018,
+   "simd_efficiency": 0.292,
+   "ok": true
+  },
+  {
+   "kernel": "random 17",
+   "grid": 5,
+   "block": 27,
+   "cycles": 3299,
+   "warp_instrs": 2816,
+   "thread_instrs": 17558,
+   "mem_lines": 1907,
+   "simd_efficiency": 0.779,
+   "ok": true
+  },
+  {
+   "kernel": "random 18",
+   "grid": 2,
+   "block": 8,
+   "cycles": 1929,
+   "warp_instrs": 745,
+   "thread_instrs": 3012,
+   "mem_lines": 302,
+   "simd_efficiency": 0.505,
+   "ok": true
+  },
+  {
+   "kernel": "random 19",
+   "grid": 6,
+   "block": 3,
+   "cycles": 6595,
+   "warp_instrs": 3185,
+   "thread_instrs": 6182,
+   "mem_lines": 483,
+   "simd_efficiency": 0.243,
+   "ok": true
+  },
+  {
+   "kernel": "random 20",
+   "grid": 6,
+   "block": 10,
+   "cycles": 12502,
+   "warp_instrs": 8629,
+   "thread_instrs": 16193,
+   "mem_lines": 1216,
+   "simd_efficiency": 0.235,
+   "ok": true
+  },
+  {
+   "kernel": "random 21",
+   "grid": 2,
+   "block": 27,
+   "cycles": 4993,
+   "warp_instrs": 8373,
+   "thread_instrs": 20154,
+   "mem_lines": 734,
+   "simd_efficiency": 0.301,
+   "ok": true
+  },
+  {
+   "kernel": "random 22",
+   "grid": 2,
+   "block": 16,
+   "cycles": 1309,
+   "warp_instrs": 902,
+   "thread_instrs": 5483,
+   "mem_lines": 581,
+   "simd_efficiency": 0.76,
+   "ok": true
+  },
+  {
+   "kernel": "random 23",
+   "grid": 3,
+   "block": 6,
+   "cycles": 1660,
+   "warp_instrs": 554,
+   "thread_instrs": 3016,
+   "mem_lines": 245,
+   "simd_efficiency": 0.681,
+   "ok": true
+  },
+  {
+   "kernel": "random 24",
+   "grid": 6,
+   "block": 25,
+   "cycles": 1675,
+   "warp_instrs": 2604,
+   "thread_instrs": 15024,
+   "mem_lines": 577,
+   "simd_efficiency": 0.721,
+   "ok": true
+  },
+  {
+   "kernel": "random 25",
+   "grid": 4,
+   "block": 1,
+   "cycles": 1508,
+   "warp_instrs": 740,
+   "thread_instrs": 740,
+   "mem_lines": 79,
+   "simd_efficiency": 0.125,
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "compare": {
+  "cycles": [
+   2039,
+   451,
+   1324,
+   2671,
+   2793,
+   7989,
+   1613,
+   2012,
+   3889,
+   2729,
+   7690,
+   5022,
+   4537,
+   207,
+   175,
+   7806,
+   3299,
+   1929,
+   6595,
+   12502,
+   4993,
+   1309,
+   1660,
+   1675,
+   1508
+  ],
+  "counters": [
+   [
+    1090,
+    2277,
+    78
+   ],
+   [
+    120,
+    630,
+    24
+   ],
+   [
+    902,
+    3880,
+    360
+   ],
+   [
+    2721,
+    12046,
+    866
+   ],
+   [
+    2426,
+    8972,
+    472
+   ],
+   [
+    3063,
+    6231,
+    677
+   ],
+   [
+    841,
+    3693,
+    492
+   ],
+   [
+    1924,
+    10536,
+    915
+   ],
+   [
+    4445,
+    24538,
+    1842
+   ],
+   [
+    1027,
+    2658,
+    307
+   ],
+   [
+    11366,
+    25068,
+    1797
+   ],
+   [
+    7354,
+    19512,
+    506
+   ],
+   [
+    4853,
+    21402,
+    1023
+   ],
+   [
+    108,
+    864,
+    20
+   ],
+   [
+    102,
+    102,
+    4
+   ],
+   [
+    8993,
+    20976,
+    2018
+   ],
+   [
+    2816,
+    17558,
+    1907
+   ],
+   [
+    745,
+    3012,
+    302
+   ],
+   [
+    3185,
+    6182,
+    483
+   ],
+   [
+    8629,
+    16193,
+    1216
+   ],
+   [
+    8373,
+    20154,
+    734
+   ],
+   [
+    902,
+    5483,
+    581
+   ],
+   [
+    554,
+    3016,
+    245
+   ],
+   [
+    2604,
+    15024,
+    577
+   ],
+   [
+    740,
+    740,
+    79
+   ]
+  ],
+  "mem_crc": [
+   970154659,
+   1115741922,
+   3483745142,
+   4242168226,
+   231607493,
+   804433635,
+   1783073119,
+   3075439600,
+   1992749070,
+   169483878,
+   1811364554,
+   763721392,
+   1006379453,
+   2218885488,
+   327565282,
+   3887791225,
+   3301118726,
+   241638343,
+   2763129613,
+   3669249424,
+   3207302424,
+   402933211,
+   129092870,
+   3492278538,
+   464222260
+  ]
+ },
+ "ok": true
+}

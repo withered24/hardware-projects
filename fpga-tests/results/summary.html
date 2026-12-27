@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>DE2-115 replay results</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--ok:#1a7f37;--bad:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#999;--line:#333;--ok:#4ac26b;--bad:#ff6b6b}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:24px auto;padding:0 16px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}pre{white-space:pre-wrap;color:var(--mut);font-size:13px}
+</style>
+<h1>DE2-115 replay results</h1>
+<p>Each suite's recorded simulation inputs were replayed into the design on the FPGA one clock edge at a time,
+and the FPGA's outputs compared with the simulator's at every edge.
+Generated 2026-11-16 11:46.</p>
+<table><tr><th>Suite</th><th>Result</th><th>Time</th><th>Traces</th></tr><tr><td>systolic_array</td><td class=ok>PASS</td><td>40 s</td><td>systolic_array systolic_array: 201 cycles compared, 0 mismatching</td></tr><tr><td>accel_axil</td><td class=ok>PASS</td><td>56 s</td><td>accel_axil accel_axil: 21001 cycles compared, 0 mismatching</td></tr><tr><td>riscv_rvtests</td><td class=ok>PASS</td><td>182 s</td><td>riscv_rvtests tb_top_rvtests_pipeline: 18176 cycles compared, 0 mismatching<br>riscv_rvtests tb_top_rvtests_wait: 19034 cycles compared, 0 mismatching</td></tr><tr><td>gpu_v1</td><td class=ok>PASS</td><td>1558 s</td><td>gpu_v1 bench_gpu8: 28045 cycles compared, 0 mismatching<br>gpu_v1 gpu_top: 176483 cycles compared, 0 mismatching</td></tr><tr><td>gpu_v2</td><td class=ok>PASS</td><td>1863 s</td><td>gpu_v2 bench_gpu8: 30428 cycles compared, 0 mismatching<br>gpu_v2 gpu_top: 199979 cycles compared, 0 mismatching</td></tr><tr><td>ew_v1</td><td class=ok>PASS</td><td>1483 s</td><td>ew_v1 top_l8_b3: 65655 cycles compared, 0 mismatching</td></tr><tr><td>ew_v2</td><td class=ok>PASS</td><td>2568 s</td><td>ew_v2 top_l8_b3_sram: 65746 cycles compared, 0 mismatching</td></tr><tr><td>riscv</td><td class=ok>PASS</td><td>3392 s</td><td>riscv tb_top_pipeline: 1919 cycles compared, 0 mismatching<br>riscv tb_top_pipeline_hazards: 438 cycles compared, 0 mismatching<br>riscv tb_top_random_pipeline: 399011 cycles compared, 0 mismatching<br>riscv tb_top_random_wait: 442514 cycles compared, 0 mismatching<br>riscv tb_top_wait: 2349 cycles compared, 0 mismatching</td></tr></table>

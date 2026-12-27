@@ -29,9 +29,9 @@ QBIN = Path(os.environ.get("QUARTUS_BIN", r"C:\altera_lite\25.1std\quartus\bin64
 TIMEOUT_S = int(os.environ.get("BUILD_TIMEOUT_S", "7200"))
 
 
-def fit_summary(out: Path) -> dict:
+def fit_summary(out: Path, proj: str = "replay") -> dict:
     res = {}
-    f = out / "replay.fit.summary"
+    f = out / f"{proj}.fit.summary"
     if not f.exists():
         return res
     for line in f.read_text(errors="replace").splitlines():
@@ -43,9 +43,9 @@ def fit_summary(out: Path) -> dict:
     return res
 
 
-def sta_summary(out: Path) -> dict:
-    """Worst slack per (analysis, clock) over all corners from replay.sta.summary."""
-    f = out / "replay.sta.summary"
+def sta_summary(out: Path, proj: str = "replay") -> dict:
+    """Worst slack per (analysis, clock) over all corners from <proj>.sta.summary."""
+    f = out / f"{proj}.sta.summary"
     worst = {}
     if not f.exists():
         return worst

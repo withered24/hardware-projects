@@ -52,13 +52,18 @@ foreach line [split [read_file $plan] "\n"] {
 
 # ------------------------------------------------------------------ connect
 set hw ""
+# REPLAY_CABLE (set by replay.py) names the board's cable; default the first one
+set want_hw "USB-Blaster \[USB-0\]"
+if {[info exists ::env(REPLAY_CABLE)]} { set want_hw $::env(REPLAY_CABLE) }
 foreach h [get_hardware_names] {
-    if {[string match -nocase "*USB-Blaster*" $h]} { set hw $h; break }
+    if {[string equal -nocase $want_hw $h]} { set hw $h; break }
 }
-if {$hw eq ""} { fail "no USB-Blaster found (get_hardware_names: [get_hardware_names])" }
+if {$hw eq ""} { fail "no cable $want_hw (get_hardware_names: [get_hardware_names])" }
 set dev ""
 foreach d [get_device_names -hardware_name $hw] {
-    if {[string match -nocase "*EP4CE115*" $d]} { set dev $d; break }
+    # EP4CE115 shares JTAG id 0x020F70DD with EP3C120/10CL120, and
+    # get_device_names may print any of those names
+    if {[string match -nocase "*EP4CE115*" $d] || [string match -nocase "*020F70DD*" $d]} { set dev $d; break }
 }
 if {$dev eq ""} { fail "no EP4CE115 on $hw (devices: [get_device_names -hardware_name $hw])" }
 puts "jtag: $hw / $dev"

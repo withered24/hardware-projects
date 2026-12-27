@@ -1,0 +1,1 @@
+riscv tb_top_pipeline_hazards: 438 cycles compared, 0 mismatching

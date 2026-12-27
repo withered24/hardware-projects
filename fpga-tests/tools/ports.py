@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-YOSYS = os.environ.get("YOSYS", r"C:\Users\rayan\tools\oss-cad-suite\bin\yosys.exe")
+YOSYS = os.environ.get("YOSYS", str(Path.home() / "tools" / "oss-cad-suite" / "bin" / "yosys.exe"))
 
 
 def ports(repo: Path, top: str, params: dict, sources: list[str], defines: dict | None = None) -> list[dict]:

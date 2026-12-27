@@ -1,0 +1,16 @@
+{
+ "design": "systolic",
+ "job": "mnist",
+ "mode": "hw",
+ "seconds": 71.1,
+ "mhz": 37.5,
+ "cycles": 1500183,
+ "console": "mnist: 784-64-10 int8 MLP, 32 test images\naccelerator: 215954 cycles for 32 images (6748 per image)\ncorrect 31/32, differ from the Python int8 model: 0\ncpu only:    1272163 cycles for 1 image (prediction 7, same)\nspeedup per image: 188x\nPASS\n",
+ "problems": [],
+ "compare": {
+  "cycles": 1500183,
+  "console": "mnist: 784-64-10 int8 MLP, 32 test images\naccelerator: 215954 cycles for 32 images (6748 per image)\ncorrect 31/32, differ from the Python int8 model: 0\ncpu only:    1272163 cycles for 1 image (prediction 7, same)\nspeedup per image: 188x\nPASS\n"
+ },
+ "ok": true,
+ "matches_sim": true
+}

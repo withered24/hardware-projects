@@ -1,0 +1,76 @@
+{
+ "design": "ew_v1",
+ "job": "smoke",
+ "mode": "sim",
+ "seconds": 8.6,
+ "mhz": 25.0,
+ "cycles": 2083,
+ "batches": 1,
+ "jobs": [
+  {
+   "job": "r0",
+   "batch": 0,
+   "bw": 0,
+   "rows": 16,
+   "cols": 64,
+   "bypass": false,
+   "cycles": 203,
+   "escapes": 26,
+   "esc_stalls": 0,
+   "data_stalls": 34,
+   "y_ok": true
+  },
+  {
+   "job": "r1",
+   "batch": 0,
+   "bw": 0,
+   "rows": 32,
+   "cols": 64,
+   "bypass": false,
+   "cycles": 356,
+   "escapes": 406,
+   "esc_stalls": 0,
+   "data_stalls": 51,
+   "y_ok": true
+  },
+  {
+   "job": "r2",
+   "batch": 0,
+   "bw": 0,
+   "rows": 48,
+   "cols": 192,
+   "bypass": false,
+   "cycles": 1352,
+   "escapes": 274,
+   "esc_stalls": 0,
+   "data_stalls": 36,
+   "y_ok": true
+  }
+ ],
+ "problems": [],
+ "compare": {
+  "batch_cycles": [
+   2083
+  ],
+  "res": [
+   203,
+   26,
+   0,
+   34,
+   356,
+   406,
+   0,
+   51,
+   1352,
+   274,
+   0,
+   36
+  ],
+  "y_crc": [
+   3628897652,
+   1873551095,
+   3975742233
+  ]
+ },
+ "ok": true
+}

@@ -23,7 +23,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 FT = TOOLS.parent
 QBIN = Path(os.environ.get("QUARTUS_BIN", r"C:\altera_lite\25.1std\quartus\bin64"))
-OSS = Path(os.environ.get("OSS_CAD", r"C:\Users\rayan\tools\oss-cad-suite"))
+OSS = Path(os.environ.get("OSS_CAD", str(Path.home() / "tools" / "oss-cad-suite")))
 
 
 def load_meta(suite):
@@ -168,11 +168,22 @@ def run_sim(m, trc, max_chunks):
 
 
 # ---------------------------------------------------------------- hardware
+# Which USB-Blaster (board) to use. Several boards can run at once, one suite
+# each: REPLAY_CABLE="USB-Blaster [USB-1]". replay.tcl reads the same variable.
+CABLE = os.environ.setdefault("REPLAY_CABLE", "USB-Blaster [USB-0]")
+
+
+def claimed_elsewhere(suite):
+    """A suite another board has taken (results/<suite>/hw/CLAIMED holds its cable)."""
+    f = FT / "results" / suite / "hw" / "CLAIMED"
+    return f.exists() and f.read_text().strip() != CABLE
+
+
 def program(m):
     sof = FT / "builds" / m["suite"] / "output" / "replay.sof"
     if not sof.exists():
         sys.exit(f"{sof} missing: run tools/build.py {m['suite']} first")
-    r = subprocess.run([str(QBIN / "quartus_pgm"), "-c", "USB-Blaster", "-m", "JTAG",
+    r = subprocess.run([str(QBIN / "quartus_pgm"), "-c", CABLE, "-m", "JTAG",
                         "-o", f"p;{sof.as_posix()}"], capture_output=True, text=True)
     if r.returncode:
         sys.exit("quartus_pgm failed:\n" + r.stdout[-3000:] + r.stderr[-2000:])
@@ -226,6 +237,8 @@ def main():
     if a.mode == "selftest":
         selftest(a.suite)
         return
+    if a.mode == "hw" and claimed_elsewhere(a.suite):
+        sys.exit(f"[replay] {a.suite}: claimed by another board, skipped here")
     m = load_meta(a.suite)
     ts = traces(a.suite, a.trace)
     if not ts:

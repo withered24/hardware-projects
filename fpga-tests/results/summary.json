@@ -1,0 +1,97 @@
+[
+ {
+  "suite": "systolic_array",
+  "ok": true,
+  "seconds": 40,
+  "quick": false,
+  "traces": [
+   "systolic_array systolic_array: 201 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "accel_axil",
+  "ok": true,
+  "seconds": 56,
+  "quick": false,
+  "traces": [
+   "accel_axil accel_axil: 21001 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "riscv_rvtests",
+  "ok": true,
+  "seconds": 182,
+  "quick": false,
+  "traces": [
+   "riscv_rvtests tb_top_rvtests_pipeline: 18176 cycles compared, 0 mismatching",
+   "riscv_rvtests tb_top_rvtests_wait: 19034 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "gpu_v1",
+  "ok": true,
+  "seconds": 1558,
+  "quick": false,
+  "traces": [
+   "gpu_v1 bench_gpu8: 28045 cycles compared, 0 mismatching",
+   "gpu_v1 gpu_top: 176483 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "gpu_v2",
+  "ok": true,
+  "seconds": 1863,
+  "quick": false,
+  "traces": [
+   "gpu_v2 bench_gpu8: 30428 cycles compared, 0 mismatching",
+   "gpu_v2 gpu_top: 199979 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "ew_v1",
+  "ok": true,
+  "seconds": 1483,
+  "quick": false,
+  "traces": [
+   "ew_v1 top_l8_b3: 65655 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "ew_v2",
+  "ok": true,
+  "seconds": 2568,
+  "quick": false,
+  "traces": [
+   "ew_v2 top_l8_b3_sram: 65746 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-0"
+ },
+ {
+  "suite": "riscv",
+  "ok": true,
+  "seconds": 3392,
+  "quick": false,
+  "traces": [
+   "riscv tb_top_pipeline: 1919 cycles compared, 0 mismatching",
+   "riscv tb_top_pipeline_hazards: 438 cycles compared, 0 mismatching",
+   "riscv tb_top_random_pipeline: 399011 cycles compared, 0 mismatching",
+   "riscv tb_top_random_wait: 442514 cycles compared, 0 mismatching",
+   "riscv tb_top_wait: 2349 cycles compared, 0 mismatching"
+  ],
+  "error": "",
+  "board": "USB-1"
+ }
+]

@@ -8,3 +8,12 @@ traces_*.log
 /*.time
 results/mock/
 results/*/sim/
+*.jtag.log
+results/*.log
+results/atspeed.html
+results/atspeed/**/*.hex
+results/atspeed/**/ops.txt
+results/atspeed/**/run.log
+results/atspeed/ew_v1/hw/
+results/atspeed/ew_v2/hw/real/
+v2/ew-decoder/sw/driver/build/

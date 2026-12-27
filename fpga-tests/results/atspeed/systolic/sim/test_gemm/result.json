@@ -1,0 +1,15 @@
+{
+ "design": "systolic",
+ "job": "test_gemm",
+ "mode": "sim",
+ "seconds": 731.6,
+ "mhz": 50.0,
+ "cycles": 2510484,
+ "console": "test_gemm: accelerator vs CPU\nM=1 K=8 N=8  accel 563 cycles, cpu 8646 cycles, mismatches 0\nM=5 K=64 N=16  accel 3545 cycles, cpu 185694 cycles, mismatches 0\nM=16 K=64 N=24  accel 9704 cycles, cpu 889345 cycles, mismatches 0\nM=20 K=32 N=8  accel 4447 cycles, cpu 242619 cycles, mismatches 0\nM=16 K=256 N=8  accel 10711 cycles, cpu 888298 cycles, mismatches 0\nPASS\n",
+ "problems": [],
+ "compare": {
+  "cycles": 2510484,
+  "console": "test_gemm: accelerator vs CPU\nM=1 K=8 N=8  accel 563 cycles, cpu 8646 cycles, mismatches 0\nM=5 K=64 N=16  accel 3545 cycles, cpu 185694 cycles, mismatches 0\nM=16 K=64 N=24  accel 9704 cycles, cpu 889345 cycles, mismatches 0\nM=20 K=32 N=8  accel 4447 cycles, cpu 242619 cycles, mismatches 0\nM=16 K=256 N=8  accel 10711 cycles, cpu 888298 cycles, mismatches 0\nPASS\n"
+ },
+ "ok": true
+}

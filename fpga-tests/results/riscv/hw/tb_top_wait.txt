@@ -1,0 +1,1 @@
+riscv tb_top_wait: 2349 cycles compared, 0 mismatching

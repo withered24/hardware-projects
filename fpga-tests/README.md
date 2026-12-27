@@ -9,6 +9,25 @@ There are two halves, both implemented:
 
 A pass means the design in FPGA fabric produced exactly the outputs the simulator did, for every recorded cycle where the simulator had no X.
 
+## Results (2026-11-16, two DE2-115 boards)
+
+All 8 suites pass: 1,470,979 DUT clock cycles replayed on the FPGA, 0 mismatching cycles. Details are in `results/summary.html`, with one report per trace in `results/<suite>/hw/`.
+
+| suite | traces | cycles | mismatches | board | time |
+|---|---|---|---|---|---|
+| `systolic_array` | 1 | 201 | 0 | 1 | 40 s |
+| `accel_axil` | 1 | 21,001 | 0 | 1 | 56 s |
+| `riscv_rvtests` | 2 | 37,210 | 0 | 1 | 3 min |
+| `gpu_v1` | 2 | 204,528 | 0 | 1 | 26 min |
+| `gpu_v2` | 2 | 230,407 | 0 | 1 | 31 min |
+| `ew_v1` | 1 | 65,655 | 0 | 1 | 25 min |
+| `ew_v2` | 1 | 65,746 | 0 | 1 | 43 min |
+| `riscv` | 5 | 846,231 | 0 | 2 | 57 min |
+
+What this does and doesn't show: every design, as synthesised by Quartus for Cyclone IV and run in real fabric, is cycle-for-cycle identical to the RTL simulation on its full regression. The DUT runs one clock edge per 8 base cycles (6.25 MHz) under the replay sequencer, so this is a functional check, not an at-speed one. The GPU memories and the v1 register files run through the FPGA-only adaptations described below.
+
+Wall time is almost all JTAG transfer, so it follows trace length times port width, not design size. Per DUT cycle: about 3.4 ms for the CPU, 7 ms for the GPU, and 20 ms (ew_v1) to 40 ms (ew_v2) for the decoder, whose ports are a few dozen 32-bit words wide.
+
 ## Run it (board plugged in)
 
 From `hardware-projects/`, with Quartus Prime Lite 25.1 at `C:\altera_lite\25.1std` (or `QUARTUS_BIN` set), the traces recorded and the bitstreams built:
@@ -19,6 +38,15 @@ python fpga-tests/tools/run_all.py             # everything
 ```
 
 `run_all.py` checks the JTAG chain (`jtagconfig`), runs a selftest, then replays each suite (`replay.py hw`). It writes `results/summary.html` and `results/summary.json`, plus per-trace reports in `results/<suite>/hw/`. A suite fails on the first cycle where any checked output bit differs. The report names that cycle, the ports, and both values.
+
+With two boards (each on its own USB-Blaster: `USB-0`, `USB-1` in `jtagconfig`), give the second one some suites:
+
+```bash
+python fpga-tests/tools/run_all.py                                                  # board 1, USB-0 (the default)
+python fpga-tests/tools/run_all.py --cable "USB-Blaster [USB-1]" --out board2 riscv  # board 2
+```
+
+The second command writes `results/<suite>/hw/CLAIMED` for its suites, so the first run skips them (they show as FAIL in its summary, with "claimed by another board"). Delete the `CLAIMED` files afterwards. `replay.py` and `replay.tcl` pick the cable from `REPLAY_CABLE` (default `USB-Blaster [USB-0]`). Plug the second board in only while no suite is starting on the first, because a suite programs its board at the start of each trace. Quartus lists the EP4CE115 as `10CL120(Y|Z)/EP3C120/..` (they share JTAG id `020F70DD`); the scripts match on the id.
 
 If the board isn't found: use the USB-Blaster USB port (not the USB device port), power the board on, and check that Device Manager lists the Altera USB-Blaster driver.
 
@@ -113,9 +141,57 @@ Each is a full copy of the original file plus a `.diff`. All keep the ports cycl
 - **v1 `simt_core.sv`:** each lane's register file (128 × 32) becomes a true-dual-port M9K on the same phase scheme. X's write goes on port A, the LSU's on port B, and rs1/rs2 are read at phase 4. v2 already has its register files in `sram_2p`.
 - **Quartus syntax gaps** (`tools/qcompat.py`, applied to every source on the way into `builds/<suite>/src/`): it wraps bare generate constructs, moves `for (genvar ...)` declarations out of the loop, and maps `$countones` to `qcompat_pkg::qc_popcount`. It keeps line numbers.
 
-## Not covered by replay
+## At speed (`atspeed/`, `tools/atspeed.py`)
 
-These run natively, self-checking, at speed. They are not prepared yet:
+Replay shows the fabric matches the simulator one edge at a time. The at-speed builds run the SoCs on their own, free-running at a PLL clock. The host loads memories over JTAG with the design held in reset, starts it, and reads the results back once it signals done. Each job is checked with the same golden models the repo's own tests use. The board's cycle count must also equal the Icarus simulation of the same RTL, harness included (`sim` mode), cycle for cycle.
 
-- systolic-accel SoC: `soc/soc_top.sv` running `test_gemm` and `mnist` (`tb/test_soc.py`).
-- ew-decoder SoC: `tb_soc` running the CPU driver program (`tb/test_cpu.py`).
+| design | top | clock | jobs (same seeds and checks as the repo test) |
+|---|---|---|---|
+| `systolic` | `as_systolic.sv`: `soc/soc_top.sv` (CPU + accelerator) | 37.5 MHz (fmax 38.2 at slow 85 °C; the accelerator's accumulator-to-requantize path) | `test_gemm` (5 GEMMs vs the CPU), `mnist` (`tb/test_soc.py`) |
+| `ew_v1`, `ew_v2` | `as_ew.sv`: `tb/tb_soc.sv` as hardware (CPU + `ew_top` + 256 KB on-chip DRAM) | 25 MHz (fmax 30.1 / 30.2 MHz at slow 85 °C) | `layer` (7 projections + raw `up`), `random` (24 jobs) (`tb/test_cpu.py`); `real` (below) |
+| `gpu_v1`, `gpu_v2` | `as_gpu.sv`: `gpu_top` with an on-chip host | 50 MHz / 8 = 6.25 MHz | `tests` (every kernel in `tb/test_gpu.py`), `random` (25 random kernels), `bench` (`tb/test_bench.py`, cycles must equal `docs/bench.json`) |
+
+### At-speed results (2026-11-18, one DE2-115)
+
+Every board job below passed its golden checks, and its cycle count equals the Icarus run of the same RTL exactly. Per-job reports are in `results/atspeed/<design>/{hw,sim}/<job>/result.json`.
+
+| design | clock | job | board result | cycles (board = sim) |
+|---|---|---|---|---|
+| `systolic` | 37.5 MHz | `test_gemm` | PASS: 5 GEMMs, 0 mismatches vs the CPU | 2,510,484 (66.95 ms) |
+| `systolic` | 37.5 MHz | `mnist` | PASS: 31/32 correct, 0 differences from the Python int8 model; 6,748 accelerator cycles per image, 188× the CPU-only run | 1,500,183 (40.00 ms) |
+| `gpu_v1` | 6.25 MHz | `tests` | PASS: 16 kernels | 36,770 |
+| `gpu_v1` | 6.25 MHz | `bench` | PASS: vecadd 2,290 + collatz 19,287, equal to `docs/bench.json` | 21,577 |
+| `gpu_v2` | 6.25 MHz | `tests` | PASS: 16 kernels | 40,061 |
+| `gpu_v2` | 6.25 MHz | `bench` | PASS: vecadd 2,562 + collatz 21,398 | 23,960 |
+| `ew_v2` | 25 MHz | `layer` | PASS: 8 jobs, every y bit-exact | 31,843 |
+| `ew_v2` | 25 MHz | `random` | PASS: 24 jobs, every y bit-exact | 20,431 |
+
+Not done on the board:
+
+- **`ew_v2` `real` (real-weights layer):** passes in simulation only (decoded 1.410× faster than raw BF16 over the layer at 8 B/cycle). The board run was not completed: it needs about 24 minutes of JTAG traffic and was stopped by a 6-minute harness timeout, not by a design failure.
+- **`ew_v1`:** passes every job in simulation. Its first board pass hit a host readback bug (a counter kept running after DONE), fixed in `as_ew.sv` afterwards; the board jobs were not rerun.
+- **GPU `random`:** passes in simulation; left off the board list because its ~1,100 small JTAG writes take about 2 s each.
+
+The host side, `atspeed/rtl/as_ctl.sv`, is three JTAG-visible RAMs (CTRL, STAT, BUF) and a command engine: WRITE and READ a target memory, RUN, RESET. STAT holds a magic number, the bitstream ID and clock, the cycle count, and the design's results. `tools/atspeed.tcl` drives it from `quartus_stp`. `atspeed/tb/as_tb.sv` runs the same op lists in Icarus.
+
+Things to know when reading the numbers:
+
+- **ew-decoder:** the DRAM is on-chip block RAM (`as_dram.sv`): five read ports round-robin, one 128-bit beat per cycle, no DRAM latency. Cycle counts are therefore not the repo's `axi_mem` numbers (LAT = 20, 16 B/cycle). The jobs' DRAM images total more than 256 KB, so they run in batches, one driver run per batch. The host can also set a bandwidth budget for a run (`run_arg[5:0]` bytes per cycle, 0 = none). It is a token bucket like `axi_mem`'s `BW_NUM`, shared by every read and write port.
+- **ew-decoder `real` job (decoded vs no decoder):** this job uses real Qwen2.5-0.5B layer 21 weights (`tb/test_real.py`'s model, `EW_LAYER` to change it). Every linear matrix is cut to its first rows whose raw BF16 fits one DRAM image: 128 rows, or 24 for `down_proj`. Each matrix runs decoded and on the raw-BF16 bypass at an 8 B/cycle budget (memory-bound, RESULTS.md's operating point) and with no budget (compute-bound). Every y must match `golden.py` bit for bit. In simulation (v1 and v2 alike), decoded beats raw by 1.410× over the layer at 8 B/cycle. Each matrix is within 0.6% of its 16 / bits-per-weight ceiling, except `down_proj` at 1.403× of 1.429×. With no budget the gain is 1.048×. The budget stands in for DRAM bandwidth: it is not the board's SDRAM. The weights come from the repo's `analysis/weights`, or from `EW_WEIGHTS`. The slices are cached in `builds/real_l<N>.npz`.
+- **GPU:** its global memory is the replay adaptation (`patches/gpu_v*/`), 8 block-RAM phases per GPU cycle. The GPU clock is therefore the PLL clock / 8. The adaptation is cycle-exact, so GPU cycle counts equal the repo's RTL simulation.
+- **Quartus scoping:** `atspeed.py` moves file-level `import pkg::*;` into each module header on the way into `builds/as_<design>/src/`. Otherwise the CPU's and the engine's packages collide in Quartus's shared compilation unit.
+
+Run it (board plugged in, bitstreams built):
+
+```bash
+python fpga-tests/tools/atspeed.py all                 # every built design and job, then results/atspeed.html
+python fpga-tests/tools/atspeed.py hw gpu_v1 bench     # one design / job
+```
+
+Prepare (no board):
+
+```bash
+python fpga-tests/tools/atspeed.py sim <design> [job]  # Icarus, same op lists; results/atspeed/<design>/sim/
+python fpga-tests/tools/atspeed.py build [design ...]  # Quartus: fit, slack per corner, fmax
+python fpga-tests/tools/atspeed.py report              # results/atspeed.html from whatever has run
+```
