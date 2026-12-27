@@ -48,6 +48,21 @@ and they are what this repo builds:
 - ✅ Mutation-tested: 10/10 planted bugs caught (`tb/mutate.py`)
 - ✅ Benchmarked against riscv-core's pipelined CPU (`tb/test_bench.py`)
 
+## FPGA results (DE2-115)
+
+Run on a Terasic DE2-115 (Cyclone IV E) with [`fpga-tests`](../fpga-tests).
+
+- **Regression replay:** the whole `gpu_top` regression (every kernel, 25 random
+  kernels and the benchmark) replayed on the board: 204,528 cycles, 0 mismatching.
+- **At speed:** `gpu_top` with an on-chip host, 16 test kernels (36,770 cycles) and the
+  benchmark (vecadd 2,290 + Collatz 19,287 = 21,577 cycles, equal to `docs/bench.json`),
+  all passing with board cycle counts equal to RTL simulation.
+- **Limits:** the 64 KiB global memory is read and written twice per cycle, which no
+  block RAM supports, so the FPGA build time-multiplexes it over 8 block-RAM phases per
+  GPU cycle (cycle-exact; the lane register files use the same scheme). The GPU
+  therefore runs at 6.25 MHz (50 MHz / 8). The random kernels pass at speed in
+  simulation but were not run on the board.
+
 ## CPU vs GPU
 The same data and the same algorithm run on riscv-core's 5-stage pipeline (in
 lockstep with its golden model) and on this GPU. The CPU's memory answers in

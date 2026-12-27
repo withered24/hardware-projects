@@ -80,6 +80,22 @@ of 8 columns are rewritten for every batch. Compute is about 1,600
 cycles per strip per batch. The obvious next steps are wider transfers
 (a DMA engine or AXI4 bursts) and keeping weights resident across batches.
 
+## FPGA results (DE2-115)
+
+Run on a Terasic DE2-115 (Cyclone IV E) with [`fpga-tests`](../fpga-tests).
+
+- **At speed, whole SoC** (`soc/soc_top.sv`: RV32I CPU + accelerator) running free at
+  37.5 MHz, loaded and read back over JTAG:
+  - `test_gemm`: 5 GEMM shapes, 0 mismatches against the CPU; 2,510,484 cycles.
+  - `mnist`: 31/32 correct, 0 differences from the Python int8 model, 6,748
+    accelerator cycles per image (188× the CPU-only run); 1,500,183 cycles.
+  - Both board cycle counts equal the simulation of the same RTL exactly.
+- **Clock:** 37.5 MHz, not the 50 MHz target. fmax is 38.2 MHz at the slow 85 °C
+  corner, limited by the accelerator's accumulator-to-requantize path.
+- **Regression replay:** the array's (`systolic_array`, 201 cycles) and the AXI4-Lite
+  wrapper's (`accel_axil`, 21,001 cycles) cocotb regressions replayed on the board one
+  edge at a time (6.25 MHz): 0 mismatching cycles.
+
 ## Physical design (SKY130)
 
 The 8x8 array (`pe.sv` + `systolic_array.sv`, without the buffers, which

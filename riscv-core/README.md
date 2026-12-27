@@ -26,10 +26,26 @@ with cocotb against a Python golden model and the official riscv-tests suite.
   (~44 MHz slow, ~93 MHz fast; 20 ns target), 18,188 cells (0.156 mm²), 9.7 mW at
   50 MHz with default switching activity, DRC/LVS/antenna clean. Open: max-slew
   warnings at the slow corner (3,109; 11 at typical) from the default flow settings
-- ⬜ FPGA bring-up on the Arty A7 (Milestone 5)
+- ✅ **FPGA (DE2-115, Cyclone IV E)**: the full regression replayed on the board with 0
+  mismatching cycles, and the core running free inside two SoCs (see below)
 
 Methodology and numbers: [docs/verification.md](docs/verification.md). Bugs found
 along the way: [docs/bugs.md](docs/bugs.md).
+
+## FPGA results (DE2-115)
+
+Run on a Terasic DE2-115 with the harness in [`fpga-tests`](../fpga-tests).
+
+- **Regression replay:** every cycle of the pipelined core's regression (directed
+  programs, hazard tests and 1,000 random programs, with plain memory and with random
+  wait states) was replayed on the board: 846,231 cycles, 0 mismatching. The official
+  riscv-tests on both memory models: 37,210 cycles, 0 mismatching. The core is driven
+  one clock edge per 8 harness cycles (6.25 MHz), so this is a functional check that the
+  synthesized core matches simulation, not a speed result. The FPGA build adds one
+  sideband input to the register file so the harness can clear it between programs.
+- **At speed:** the same core ran free as the CPU of the systolic-accel SoC at 37.5 MHz
+  and of the ew-decoder SoC at 25 MHz, with board cycle counts equal to simulation. It
+  has not been run at speed on its own.
 
 ## riscv-tests (rv32ui-p)
 

@@ -83,8 +83,28 @@ PERL5LIB=tools/perl5 verilator --lint-only --top-module ew_top rtl/*.sv
 `sim_build/top_l8_b3*/perf.txt` hold the simulated decoded-vs-raw cycle
 counts (labeled [sim, synthetic] in LEDGER.md).
 
+## FPGA results (DE2-115)
+
+Run on a Terasic DE2-115 (Cyclone IV E) with [`fpga-tests`](../fpga-tests).
+
+- **Regression replay:** the engine's default regression (`ew_top`, L = 8, 3-bit codes)
+  replayed on the board one edge at a time (6.25 MHz): 65,655 cycles, 0 mismatching.
+- **At speed:** the SoC (RISC-V CPU + C driver + engine) at 25 MHz (fmax 30.1–30.2 MHz at
+  the slow 85 °C corner), with 256 KB of on-chip block RAM as its DRAM. The SRAM
+  variant (in `fpga-tests/v2`) passed the `layer` job (7 projections + a raw one,
+  31,843 cycles) and 24 random jobs (20,431 cycles) with every output bit-exact and
+  board cycles equal to simulation.
+- **Not completed on the board:** the real-weights layer (Qwen2.5-0.5B layer 21).
+  It passes in simulation, where decoded weights run 1.410× faster than raw BF16 at
+  8 B/cycle; the board run was stopped by a harness timeout before it finished. This
+  README's v1 engine passes every at-speed job in simulation; its board jobs were not
+  rerun after a host readback fix.
+- Because the DRAM is on-chip block RAM, these runs say nothing about achieved DRAM
+  bandwidth or board power.
+
 ## Not done
 
-- FPGA: no board yet, so no achieved DRAM bandwidth, board power or clock.
+- FPGA: no achieved DRAM bandwidth or board power yet (the board runs above use
+  on-chip block RAM as DRAM), and no real-weights run on the board.
 - Batch > 1 and the KV cache: both read activations this format does not
   compress.

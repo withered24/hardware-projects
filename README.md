@@ -26,6 +26,15 @@ SKY130 layouts (LibreLane / OpenROAD; typical / slow corner):
 | Decoder engine (whole) | 328,076 | ~56 / ~30 MHz | 0 / 0 / 7 |
 | SIMT GPU core | layout running | | |
 
+FPGA, on a Terasic DE2-115 (Cyclone IV E), harness and results in [`fpga-tests`](fpga-tests):
+
+| design | regression replay (6.25 MHz, every cycle compared) | at speed (free-running, cycles equal to simulation) |
+|---|---|---|
+| RISC-V CPU | 883,441 cycles incl. riscv-tests, 0 mismatching | inside the two SoCs below |
+| Systolic array SoC | 22,202 cycles, 0 mismatching | 37.5 MHz: GEMM tests and MNIST pass |
+| SIMT GPU | 204,528 cycles, 0 mismatching | 6.25 MHz (memory time-multiplexed 8×): 16 kernels + benchmark pass |
+| Weight decoder | 65,655 cycles, 0 mismatching | 25 MHz, on-chip RAM as DRAM: layer + 24 random jobs pass; real-weights run not completed on the board |
+
 ## Shared code
 
 `systolic-accel/riscv-core` and `simt-gpu/riscv-core` are pinned copies of

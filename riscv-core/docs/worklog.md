@@ -71,3 +71,10 @@
   cycles) needed for induction. 30 assertions proven.
 - Mutation: 5 new freeze mutants, all killed (one only by formal: an
   equivalent mutant in simulation). 33/33.
+
+## 2026-11-16 to 11-18: FPGA (DE2-115 instead of the Arty A7)
+
+- Milestone 5 moved to a Terasic DE2-115 (Cyclone IV E). Results are in the
+  README's FPGA section and `../fpga-tests`: full regression replayed at
+  6.25 MHz with 0 mismatching cycles; the core runs at speed inside the
+  systolic-accel (37.5 MHz) and ew-decoder (25 MHz) SoCs.

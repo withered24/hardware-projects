@@ -622,3 +622,13 @@ Not doing, and why:
 
 Later (FPGA access, not soon): on-board GEMV throughput, achieved DRAM
 bandwidth and board power; the ARCH §2.1 bandwidth table from datasheets.
+
+## 2026-11-16 to 11-18 — FPGA (DE2-115)
+
+- [board] Regression replay of `ew_top` (L = 8, 3-bit): 65,655 cycles,
+  0 mismatching, at 6.25 MHz (functional, not at speed).
+- [board] SoC at 25 MHz with on-chip block RAM as DRAM, SRAM variant:
+  `layer` and `random` jobs bit-exact, cycles equal to simulation.
+- [sim only] Real-weights job (layer 21): 1.410× decoded vs raw at 8 B/cycle;
+  the board run did not complete. v1 at-speed jobs: simulation only.
+- Still open: achieved DRAM bandwidth and board power (no off-chip DRAM used).
