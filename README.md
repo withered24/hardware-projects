@@ -35,6 +35,11 @@ FPGA, on a Terasic DE2-115 (Cyclone IV E), harness and results in [`fpga-tests`]
 | SIMT GPU | 204,528 cycles, 0 mismatching | 6.25 MHz (memory time-multiplexed 8×): 16 kernels + benchmark pass |
 | Weight decoder | 65,655 cycles, 0 mismatching | 25 MHz, on-chip RAM as DRAM: layer + 24 random jobs pass; real-weights run not completed on the board |
 
+**MC-1 preview** ([`mc1`](mc1), pre-silicon, ASAP7 7 nm predictive PDK): finished blocks from a two-die LLM inference
+chip that stores its weights in mask ROM. It contains layouts (a ROM macro with its data removed, the ROM read strip, an
+attention dot unit and a repeater tile), each with its DRC / LVS / timing status, plus an RTL excerpt (chip-to-chip
+link, fixed-order FP32 reduction tree, return bus, reset). Full-chip signoff is still in progress.
+
 ## Shared code
 
 `systolic-accel/riscv-core` and `simt-gpu/riscv-core` are pinned copies of
