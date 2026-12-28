@@ -14,6 +14,7 @@ full commit history it was built with.
 | [`systolic-accel`](systolic-accel) | int8 8×8 weight-stationary systolic array on AXI4-Lite in a RISC-V SoC | MNIST MLP in 188× fewer cycles than the CPU alone; cocotb + UVM | [README](systolic-accel/README.md) |
 | [`simt-gpu`](simt-gpu) | SIMT GPU: 2 cores × 4 warps × 8 lanes, min-PC divergence, coalescing LSU | 4.9–8.8× fewer cycles than the CPU; byte-exact against a per-thread golden model | [README](simt-gpu/README.md) |
 | [`int8-gemm-cuda`](int8-gemm-cuda) | int8 GEMM CUDA kernels from naive to tensor cores | 48.7 TOPS on an RTX 3060 Laptop; 1.62× cuBLAS on a batch-16 LLM-decode shape | [README](int8-gemm-cuda/README.md) |
+| [`mc1`](mc1) | Two-die LLM inference chip with the weights in mask ROM, ASAP7 7 nm (pre-silicon preview) | ROM read strip, attention dot unit and repeater tile signed off (DRC / LVS / timing); RTL for the chip-to-chip link and the fixed-order FP32 reduction | [README](mc1/README.md) |
 
 SKY130 layouts (LibreLane / OpenROAD; typical / slow corner):
 
@@ -26,6 +27,15 @@ SKY130 layouts (LibreLane / OpenROAD; typical / slow corner):
 | Decoder engine (whole) | 328,076 | ~56 / ~30 MHz | 0 / 0 / 7 |
 | SIMT GPU core | layout running | | |
 
+ASAP7 layouts for MC-1 (OpenROAD; pre-silicon; SS / TT / FF corners):
+
+| block | size | timing | DRC / LVS |
+|---|---|---|---|
+| Attention dot unit | 77 × 77 µm | SS setup +110.6 ps | pass / pass |
+| 64-bit repeater tile | 10.8 × 2.9 µm | pass, all corners | pass / pass |
+| ROM read strip | 49 × 50 µm | pass, all corners | 0 / 812 of 812 pins; reopened for IR drop |
+| ROM macro (template, no data) | 50 × 16 µm | – | DRC pass; not released |
+
 FPGA, on a Terasic DE2-115 (Cyclone IV E), harness and results in [`fpga-tests`](fpga-tests):
 
 | design | regression replay (6.25 MHz, every cycle compared) | at speed (free-running, cycles equal to simulation) |
@@ -35,10 +45,6 @@ FPGA, on a Terasic DE2-115 (Cyclone IV E), harness and results in [`fpga-tests`]
 | SIMT GPU | 204,528 cycles, 0 mismatching | 6.25 MHz (memory time-multiplexed 8×): 16 kernels + benchmark pass |
 | Weight decoder | 65,655 cycles, 0 mismatching | 25 MHz, on-chip RAM as DRAM: layer + 24 random jobs pass; real-weights run not completed on the board |
 
-**MC-1 preview** ([`mc1`](mc1), pre-silicon, ASAP7 7 nm predictive PDK): finished blocks from a two-die LLM inference
-chip that stores its weights in mask ROM. It contains layouts (a ROM macro with its data removed, the ROM read strip, an
-attention dot unit and a repeater tile), each with its DRC / LVS / timing status, plus an RTL excerpt (chip-to-chip
-link, fixed-order FP32 reduction tree, return bus, reset). Full-chip signoff is still in progress.
 
 ## Shared code
 
