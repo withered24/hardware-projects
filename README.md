@@ -14,7 +14,7 @@ full commit history it was built with.
 | [`systolic-accel`](systolic-accel) | int8 8×8 weight-stationary systolic array on AXI4-Lite in a RISC-V SoC | MNIST MLP in 188× fewer cycles than the CPU alone; cocotb + UVM | [README](systolic-accel/README.md) |
 | [`simt-gpu`](simt-gpu) | SIMT GPU: 2 cores × 4 warps × 8 lanes, min-PC divergence, coalescing LSU | 4.9–8.8× fewer cycles than the CPU; byte-exact against a per-thread golden model | [README](simt-gpu/README.md) |
 | [`int8-gemm-cuda`](int8-gemm-cuda) | int8 GEMM CUDA kernels from naive to tensor cores | 48.7 TOPS on an RTX 3060 Laptop; 1.62× cuBLAS on a batch-16 LLM-decode shape | [README](int8-gemm-cuda/README.md) |
-| [`mc1`](mc1) | Two-die LLM inference chip with the weights in mask ROM, ASAP7 7 nm (pre-silicon preview) | ROM read strip, attention dot unit and repeater tile signed off (DRC / LVS / timing); RTL for the chip-to-chip link and the fixed-order FP32 reduction | [README](mc1/README.md) |
+| [`mc1`](mc1) | Two-die LLM inference chip with the weights in mask ROM, ASAP7 7 nm (pre-silicon preview) | Attention dot unit and repeater tile signed off (DRC / LVS / timing); ROM read strip passed, then reopened for IR drop; RTL for the chip-to-chip link and the fixed-order FP32 reduction | [README](mc1/README.md) |
 
 SKY130 layouts (LibreLane / OpenROAD; typical / slow corner):
 
@@ -25,7 +25,7 @@ SKY130 layouts (LibreLane / OpenROAD; typical / slow corner):
 | Systolic array, tiled (64 PE macros) | 64 macros + 22,832 | ~102 / ~60 MHz | 0 / 0 / 0 |
 | Systolic array, flat | 108,707 | ~84 / ~43 MHz | 0 / 0 / 1 |
 | Decoder engine (whole) | 328,076 | ~56 / ~30 MHz | 0 / 0 / 7 |
-| SIMT GPU core | layout running | | |
+| SIMT GPU core | not finished: placed and routed, timing not closed | | |
 
 ASAP7 layouts for MC-1 (OpenROAD; pre-silicon; SS / TT / FF corners):
 
